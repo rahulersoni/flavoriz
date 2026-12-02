@@ -19,7 +19,7 @@ export default function AdminDashboard() {
             <div className="min-h-screen bg-admin-bg text-admin-text dark:bg-gray-950 dark:text-gray-100">
                 <AdminSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-                <div className="min-w-0 lg:pl-[270px]">
+                <div className="min-w-0 lg:pl-admin-sidebar">
                     <AdminHeader onMenuClick={() => setSidebarOpen(true)} />
 
                     <main className="mx-auto max-w-[1680px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
@@ -33,7 +33,7 @@ export default function AdminDashboard() {
                                     Good afternoon, Maria.
                                 </h2>
 
-                                <p className="mt-2 max-w-[650px] text-admin-sm leading-admin-relaxed text-admin-text-muted dark:text-gray-400">
+                                <p className="mt-2 max-w-162.5 text-admin-sm leading-admin-relaxed text-admin-text-muted dark:text-gray-400">
                                     Here’s what’s happening across Flavoriz today. Track your audience, content and community from one place.
                                 </p>
                             </div>

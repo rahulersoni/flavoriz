@@ -72,9 +72,9 @@ export default function AdminSidebar({ open, onClose }) {
         <button type="button" aria-label="Close sidebar" onClick={onClose} className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm dark:bg-black/60 lg:hidden" />
       )}
 
-      <aside className={`fixed left-0 top-0 z-50 flex h-dvh w-[270px] flex-col border-r border-admin-border bg-admin-card shadow-admin transition-transform duration-300 ease-out dark:border-gray-800 dark:bg-gray-950 dark:shadow-none ${open ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0`}>
+      <aside className={`fixed left-0 top-0 z-50 flex h-dvh w-admin-sidebar flex-col border-r border-admin-border bg-admin-card shadow-admin transition-transform duration-300 ease-out dark:border-gray-800 dark:bg-gray-950 dark:shadow-none ${open ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0`}>
         {/* Logo */}
-        <div className="flex h-[78px] shrink-0 items-center justify-between border-b border-admin-border px-5 dark:border-gray-800">
+        <div className="flex h-19.5 shrink-0 items-center justify-between border-b border-admin-border px-5 dark:border-gray-800">
           <NavLink to="/admin" onClick={onClose} className="text-2xl font-black tracking-[-0.07em] text-admin-text dark:text-gray-100">
             FLA<span className="text-admin-primary">V</span>ORIZ
           </NavLink>
@@ -85,14 +85,14 @@ export default function AdminSidebar({ open, onClose }) {
         </div>
 
         {/* Navigation */}
-        <div data-lenis-prevent-wheel className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-6 [scrollbar-color:var(--admin-border)_transparent] [scrollbar-width:thin] dark:[scrollbar-color:#374151_transparent]">
-          <p className="mb-3 px-3 text-[10px] font-admin-bold uppercase tracking-[0.16em] text-admin-text-soft dark:text-gray-500">Workspace</p>
+        <div data-lenis-prevent-wheel className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-6 [scrollbar-color:var(--admin-border)_transparent] scrollbar-thin dark:[scrollbar-color:#374151_transparent]">
+          <p className="pb-3 px-3 text-[10px] font-admin-bold uppercase tracking-[0.16em] text-admin-text-soft dark:text-gray-500">Workspace</p>
 
           <nav aria-label="Workspace navigation" className="space-y-1.5">
             {renderItems(mainItems)}
           </nav>
 
-          <p className="mb-3 mt-8 px-3 text-[10px] font-admin-bold uppercase tracking-[0.16em] text-admin-text-soft dark:text-gray-500">Manage</p>
+          <p className="pt-3 pb-3 mt-8 px-3 text-[10px] font-admin-bold uppercase tracking-[0.16em] text-admin-text-soft dark:text-gray-500">Manage</p>
 
           <nav aria-label="Management navigation" className="space-y-1.5">
             {renderItems(manageItems)}
