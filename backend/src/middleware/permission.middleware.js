@@ -1,4 +1,3 @@
-
 import { resolveUserPermissions } from "../modules/authorization/permissions/permission.service.js";
 
 export function requirePermission(permissionSlug) {

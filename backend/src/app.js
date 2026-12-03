@@ -10,6 +10,7 @@ import { env } from "./config/env.js";
 import authRouter from "./modules/auth/auth.routes.js";
 import permissionManagementRouter from "./modules/authorization/permissions/permission.routes.js";
 import roleRouter from "./modules/authorization/roles/role.routes.js";
+import publicRecipeRoutes from "./modules/recipes/routes/public-recipes.routes.js";
 
 const app = express();
 
@@ -71,6 +72,7 @@ app.use("/api/v1", healthRouter);
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/auth", permissionManagementRouter);
 app.use("/api/v1/roles", roleRouter);
+app.use("/api/v1/recipes", publicRecipeRoutes);
 
 // Handle unknown routes.
 app.use((req, res) => {

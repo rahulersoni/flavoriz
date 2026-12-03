@@ -1,7 +1,7 @@
 
 import axios from "axios";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 // --------------------------------------------------
 // In-memory authentication state
@@ -213,7 +213,11 @@ api.interceptors.response.use(
         originalRequest._retry = true;
 
         try {
-            await refreshAccessToken();
+            const newAccessToken = await refreshAccessToken();
+
+            if (!newAccessToken) {
+                throw new Error("Session expired.");
+            }
 
             return api(originalRequest);
         } catch (refreshError) {
