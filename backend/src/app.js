@@ -10,7 +10,13 @@ import { env } from "./config/env.js";
 import authRouter from "./modules/auth/auth.routes.js";
 import permissionManagementRouter from "./modules/authorization/permissions/permission.routes.js";
 import roleRouter from "./modules/authorization/roles/role.routes.js";
-import publicRecipeRoutes from "./modules/recipes/routes/public-recipes.routes.js";
+import dashboardRecipes from "./modules/recipes/routes/dashboard-recipes.routes.js";
+import dashboardCategories from "./modules/categories/routes/dashboard-categories.routes.js";
+
+
+import publicRecipes from "./modules/recipes/routes/public-recipes.routes.js";
+import publicCategories from "./modules/categories/routes/dashboard-categories.routes.js";
+
 
 const app = express();
 
@@ -72,7 +78,12 @@ app.use("/api/v1", healthRouter);
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/auth", permissionManagementRouter);
 app.use("/api/v1/roles", roleRouter);
-app.use("/api/v1/recipes", publicRecipeRoutes);
+app.use("/api/v1/recipes", publicRecipes);
+app.use("/api/v1/categories", publicCategories);
+
+// Dashboard categories routes.
+app.use("/api/v1/dashboard/recipes", dashboardRecipes);
+app.use("/api/v1/dashboard/categories", dashboardCategories);
 
 // Handle unknown routes.
 app.use((req, res) => {

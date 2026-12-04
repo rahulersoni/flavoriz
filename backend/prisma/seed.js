@@ -37,6 +37,10 @@ const permissions = [
     ["users.manage", "Manage users"],
     ["roles.manage", "Manage roles"],
     ["permissions.manage", "Manage permissions"],
+    ["categories.read", "View categories"],
+    ["categories.create", "Create categories"],
+    ["categories.update", "Update categories"],
+    ["categories.delete", "Delete categories"],
     ["settings.manage", "Manage platform settings"],
 ];
 
@@ -58,12 +62,28 @@ const rolePermissions = {
         "bookmarks.manage_own",
         "profile.read_own",
         "profile.update_own",
+        "categories.read",
     ],
 
     admin: permissions.map(([slug]) => slug),
 };
 
 async function main() {
+
+    // Seed default "Uncategorised" category.
+    await prisma.category.upsert({
+        where: {
+            slug: "uncategorised",
+        },
+        update: {},
+        create: {
+            name: "Uncategorised",
+            slug: "uncategorised",
+            description: "Recipes without an assigned category.",
+            parentId: null,
+        },
+    });
+
     // Seed default roles.
     for (const role of roles) {
         await prisma.role.upsert({

@@ -9,7 +9,7 @@ import {
     updateRecipeRequestSchema,
     recipeIdParamsSchema,
     recipeSlugParamsSchema,
-} from "../recipes.schemas.js";
+} from "../recipies.schemas.js";
 
 import {
     createRecipeController,
