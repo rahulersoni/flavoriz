@@ -31,6 +31,16 @@ const AllRecipes = lazy(() => import("./pages/admin/recipe/AllRecipes"));
 const AddRecipe = lazy(() => import("./pages/admin/recipe/AddRecipe"));
 const EditRecipe = lazy(() => import("./pages/admin/recipe/EditRecipe"));
 
+// Admin category pages
+const CategoriesList = lazy(() => import("./pages/admin/category/CategoriesList"));
+const AddCategory = lazy(() => import("./pages/admin/category/AddCategory"));
+const EditCategory = lazy(() => import("./pages/admin/category/EditCategory"));
+
+// Admin tag pages
+// const AllTags = lazy(() => import("./pages/admin/tag/AllTags"));
+// const AddTag = lazy(() => import("./pages/admin/tag/AddTag"));
+// const EditTag = lazy(() => import("./pages/admin/tag/EditTag"));
+
 // Admin comment pages
 const AllComments = lazy(() => import("./pages/admin/comment/AllComments"));
 const AddComment = lazy(() => import("./pages/admin/comment/AddComment"));
@@ -78,6 +88,16 @@ export default function App() {
               <Route path="recipes" element={<AllRecipes />} />
               <Route path="recipes/add" element={<AddRecipe />} />
               <Route path="recipes/edit/:id" element={<EditRecipe />} />
+
+              {/* Categories */}
+              <Route path="categories" element={<CategoriesList />} />
+              <Route path="categories/add" element={<AddCategory />} />
+              <Route path="categories/edit/:id" element={<EditCategory />} />
+
+              {/* Tags
+              <Route path="tags" element={<AllTags />} />
+              <Route path="tags/add" element={<AddTag />} />
+              <Route path="tags/edit/:id" element={<EditTag />} /> */}
 
               {/* Comments */}
               <Route path="comments" element={<AllComments />} />

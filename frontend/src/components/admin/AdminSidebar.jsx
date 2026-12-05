@@ -1,5 +1,8 @@
 import { Link, NavLink } from "react-router-dom";
-import { BarChart3, ChefHat, FileText, Home, LogOut, MessageSquare, Settings, Users, X } from "lucide-react";
+import {
+  BarChart3, ChefHat, FileText, Home, LogOut, MessageSquare, Settings, Users, X, Tags,
+  Folder,
+} from "lucide-react";
 
 const mainItems = [
   {
@@ -11,6 +14,16 @@ const mainItems = [
     label: "Recipes",
     to: "/admin/recipes",
     icon: ChefHat,
+  },
+  {
+    label: "Categories",
+    to: "/admin/categories",
+    icon: Folder,
+  },
+  {
+    label: "Tags",
+    to: "/admin/tags",
+    icon: Tags,
   },
   {
     label: "Users",
