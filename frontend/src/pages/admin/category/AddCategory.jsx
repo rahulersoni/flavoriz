@@ -5,7 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, Send } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 import RecipeCategorySelect from "../../../components/admin/recipe/RecipeCategorySelect";
-import { useCreateCategory } from "../../../hooks/categories/useCreateCategory";
+import { useCreateCategory } from "../../../hooks/categories/useCategories";
 
 const RecipeEditor = lazy(() => import("../../../components/admin/recipe/RecipeEditor"));
 

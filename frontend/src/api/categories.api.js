@@ -60,7 +60,8 @@ export const updateCategory = async (id, categoryData) => {
  * Get public categories.
  */
 export const getCategories = async () => {
-    const response = await api.get(PUBLIC_URL);
 
+    const response = await api.get(PUBLIC_URL);
     return response.data.data;
+
 };

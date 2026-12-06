@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Search } from "lucide-react";
-import { useCategories } from "../../../hooks/categories/useCategories";
+import { usePublicCategories } from "../../../hooks/categories/useCategories";
 
 export default function RecipeCategorySelect({ value, onChange, error, currentCategoryId }) {
     const [open, setOpen] = useState(false);
@@ -8,7 +8,7 @@ export default function RecipeCategorySelect({ value, onChange, error, currentCa
 
     const containerRef = useRef(null);
 
-    const { data: rawCategories = [], isLoading, isError } = useCategories();
+    const { data: rawCategories = [], isLoading, isError } = usePublicCategories();
     const categories = rawCategories.filter(category => category.id !== currentCategoryId);
     const selectedCategory = categories.find(category => category.id === Number(value));
 

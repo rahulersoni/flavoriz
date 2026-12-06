@@ -1,9 +1,9 @@
 import { useMemo } from "react";
-import { useCategories } from "./useCategories";
+import { usePublicCategories } from "./useCategories";
 import { buildCategoryTree, flattenCategoryTree } from "../../utils/categories/buildCategoryTree";
 
 export function useHierarchicalCategories() {
-    const { data: categories = [], isLoading, isError, error } = useCategories();
+    const { data: categories = [], isLoading, isError, error } = usePublicCategories();
 
     const hierarchicalCategories = useMemo(() => buildCategoryTree(categories), [categories]);
 

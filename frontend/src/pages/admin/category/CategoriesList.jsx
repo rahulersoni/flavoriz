@@ -5,8 +5,7 @@ import DOMPurify from "dompurify";
 import AdminTemplate from "../AdminTemplate";
 import { ChevronDown, Filter, Plus, Search, SlidersHorizontal, Trash2 } from "lucide-react";
 import AdminTable from "../../../components/admin/table/AdminTable";
-import { useCategories, itemsPerPage } from "../../../hooks/categories/useCategories";
-import { buildCategoryTree, flattenCategoryTree } from "../../../utils/categories/buildCategoryTree";
+import { CATEGORY_ITEMS_PER_PAGE } from "../../../constants/categories.constants.js";
 import { useHierarchicalCategories } from "../../../hooks/categories/useHierarchicalCategories";
 
 const categoryColumns = [
@@ -17,9 +16,9 @@ const categoryColumns = [
         render: (data) => (
             <div className="flex min-w-70 items-center gap-3">
                 {/* <img src={data.image} alt="" className="size-11 shrink-0 rounded-admin-lg object-cover" /> */}
-                <div style={{ paddingLeft: `${data.depth * 24}px` }} className="min-w-0">
+                <div style={{ paddingLeft: `${data.depth * 10}px` }} className="min-w-0">
                     <Link to={`/admin/categories/edit/${data.id}`} className="block truncate text-admin-sm font-admin-semibold text-admin-text hover:text-admin-primary dark:text-gray-100 dark:hover:text-amber-400">
-                        {data.name}
+                        {"-".repeat(data.depth)} {data.name}
                     </Link>
                 </div>
             </div>
@@ -108,12 +107,12 @@ export default function AllCategories() {
         return categories;
     }, [filteredCategories, sort]);
 
-    const totalPages = Math.max(1, Math.ceil(sortedCategories.length / itemsPerPage));
+    const totalPages = Math.max(1, Math.ceil(sortedCategories.length / CATEGORY_ITEMS_PER_PAGE));
     const currentPage = Math.min(page, totalPages);
 
     const paginatedCategories = sortedCategories.slice(
-        (currentPage - 1) * itemsPerPage,
-        currentPage * itemsPerPage,
+        (currentPage - 1) * CATEGORY_ITEMS_PER_PAGE,
+        currentPage * CATEGORY_ITEMS_PER_PAGE,
     );
 
     const handleSort = (key) => {
@@ -252,11 +251,11 @@ export default function AllCategories() {
                     <p className="text-admin-xs text-admin-text-muted dark:text-gray-400">
                         Showing{" "}
                         <strong className="text-admin-text dark:text-gray-100">
-                            {sortedCategories.length === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1}
+                            {sortedCategories.length === 0 ? 0 : (currentPage - 1) * CATEGORY_ITEMS_PER_PAGE + 1}
                         </strong>{" "}
                         to{" "}
                         <strong className="text-admin-text dark:text-gray-100">
-                            {Math.min(currentPage * itemsPerPage, sortedCategories.length)}
+                            {Math.min(currentPage * CATEGORY_ITEMS_PER_PAGE, sortedCategories.length)}
                         </strong>{" "}
                         of{" "}
                         <strong className="text-admin-text dark:text-gray-100">

@@ -1,0 +1,1 @@
+export const CATEGORY_ITEMS_PER_PAGE = 6;

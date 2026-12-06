@@ -8,7 +8,7 @@ import AdminTemplate from "../AdminTemplate";
 
 import RecipeCategorySelect from "../../../components/admin/recipe/RecipeCategorySelect";
 import { useDashboardCategory } from "../../../hooks/categories/useDashboardCategory";
-import { useUpdateCategory } from "../../../hooks/categories/useUpdateCategory";
+import { useUpdateCategory } from "../../../hooks/categories/useCategories";
 
 const RecipeEditor = lazy(() => import("../../../components/admin/recipe/RecipeEditor"));
 
