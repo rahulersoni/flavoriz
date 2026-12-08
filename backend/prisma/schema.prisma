@@ -309,9 +309,12 @@ model Category {
 
   parent   Category?        @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
   children Category[]       @relation("CategoryHierarchy")
+  thumbnailId Int?
+  thumbnail   MediaAsset? @relation("CategoryThumbnail", fields: [thumbnailId], references: [id], onDelete: SetNull)
   recipes  RecipeCategory[]
 
   @@index([parentId])
+  @@index([thumbnailId])
   @@map("categories")
 }
 
@@ -364,6 +367,7 @@ model MediaAsset {
   uploadedBy   User?               @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
   featuredFor  Recipe[]            @relation("RecipeFeaturedImage")
   instructions RecipeInstruction[] @relation("InstructionImage")
+  categories   Category[]          @relation("CategoryThumbnail")
 
   @@index([uploadedById, createdAt])
   @@map("media_assets")

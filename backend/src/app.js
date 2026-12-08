@@ -1,4 +1,5 @@
 import express from "express";
+import path from "path";
 import helmet from "helmet";
 import cors from "cors"
 import cookieParser from "cookie-parser";
@@ -80,6 +81,7 @@ app.use("/api/v1/auth", permissionManagementRouter);
 app.use("/api/v1/roles", roleRouter);
 app.use("/api/v1/recipes", publicRecipes);
 app.use("/api/v1/categories", publicCategories);
+app.use("/uploads", express.static(path.resolve(process.cwd(), "uploads")));
 
 // Dashboard categories routes.
 app.use("/api/v1/dashboard/recipes", dashboardRecipes);
