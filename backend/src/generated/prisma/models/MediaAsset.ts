@@ -259,6 +259,7 @@ export type MediaAssetWhereInput = {
   uploadedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   featuredFor?: Prisma.RecipeListRelationFilter
   instructions?: Prisma.RecipeInstructionListRelationFilter
+  categories?: Prisma.CategoryListRelationFilter
 }
 
 export type MediaAssetOrderByWithRelationInput = {
@@ -274,6 +275,7 @@ export type MediaAssetOrderByWithRelationInput = {
   uploadedBy?: Prisma.UserOrderByWithRelationInput
   featuredFor?: Prisma.RecipeOrderByRelationAggregateInput
   instructions?: Prisma.RecipeInstructionOrderByRelationAggregateInput
+  categories?: Prisma.CategoryOrderByRelationAggregateInput
   _relevance?: Prisma.MediaAssetOrderByRelevanceInput
 }
 
@@ -293,6 +295,7 @@ export type MediaAssetWhereUniqueInput = Prisma.AtLeast<{
   uploadedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   featuredFor?: Prisma.RecipeListRelationFilter
   instructions?: Prisma.RecipeInstructionListRelationFilter
+  categories?: Prisma.CategoryListRelationFilter
 }, "id" | "storageKey">
 
 export type MediaAssetOrderByWithAggregationInput = {
@@ -338,6 +341,7 @@ export type MediaAssetCreateInput = {
   uploadedBy?: Prisma.UserCreateNestedOneWithoutUploadedMediaInput
   featuredFor?: Prisma.RecipeCreateNestedManyWithoutFeaturedImageInput
   instructions?: Prisma.RecipeInstructionCreateNestedManyWithoutImageInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutThumbnailInput
 }
 
 export type MediaAssetUncheckedCreateInput = {
@@ -352,6 +356,7 @@ export type MediaAssetUncheckedCreateInput = {
   createdAt?: Date | string
   featuredFor?: Prisma.RecipeUncheckedCreateNestedManyWithoutFeaturedImageInput
   instructions?: Prisma.RecipeInstructionUncheckedCreateNestedManyWithoutImageInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutThumbnailInput
 }
 
 export type MediaAssetUpdateInput = {
@@ -365,6 +370,7 @@ export type MediaAssetUpdateInput = {
   uploadedBy?: Prisma.UserUpdateOneWithoutUploadedMediaNestedInput
   featuredFor?: Prisma.RecipeUpdateManyWithoutFeaturedImageNestedInput
   instructions?: Prisma.RecipeInstructionUpdateManyWithoutImageNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutThumbnailNestedInput
 }
 
 export type MediaAssetUncheckedUpdateInput = {
@@ -379,6 +385,7 @@ export type MediaAssetUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   featuredFor?: Prisma.RecipeUncheckedUpdateManyWithoutFeaturedImageNestedInput
   instructions?: Prisma.RecipeInstructionUncheckedUpdateManyWithoutImageNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutThumbnailNestedInput
 }
 
 export type MediaAssetCreateManyInput = {
@@ -558,6 +565,22 @@ export type MediaAssetUpdateOneWithoutInstructionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MediaAssetUpdateToOneWithWhereWithoutInstructionsInput, Prisma.MediaAssetUpdateWithoutInstructionsInput>, Prisma.MediaAssetUncheckedUpdateWithoutInstructionsInput>
 }
 
+export type MediaAssetCreateNestedOneWithoutCategoriesInput = {
+  create?: Prisma.XOR<Prisma.MediaAssetCreateWithoutCategoriesInput, Prisma.MediaAssetUncheckedCreateWithoutCategoriesInput>
+  connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutCategoriesInput
+  connect?: Prisma.MediaAssetWhereUniqueInput
+}
+
+export type MediaAssetUpdateOneWithoutCategoriesNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaAssetCreateWithoutCategoriesInput, Prisma.MediaAssetUncheckedCreateWithoutCategoriesInput>
+  connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutCategoriesInput
+  upsert?: Prisma.MediaAssetUpsertWithoutCategoriesInput
+  disconnect?: Prisma.MediaAssetWhereInput | boolean
+  delete?: Prisma.MediaAssetWhereInput | boolean
+  connect?: Prisma.MediaAssetWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaAssetUpdateToOneWithWhereWithoutCategoriesInput, Prisma.MediaAssetUpdateWithoutCategoriesInput>, Prisma.MediaAssetUncheckedUpdateWithoutCategoriesInput>
+}
+
 export type BigIntFieldUpdateOperationsInput = {
   set?: bigint | number
   increment?: bigint | number
@@ -576,6 +599,7 @@ export type MediaAssetCreateWithoutUploadedByInput = {
   createdAt?: Date | string
   featuredFor?: Prisma.RecipeCreateNestedManyWithoutFeaturedImageInput
   instructions?: Prisma.RecipeInstructionCreateNestedManyWithoutImageInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutThumbnailInput
 }
 
 export type MediaAssetUncheckedCreateWithoutUploadedByInput = {
@@ -589,6 +613,7 @@ export type MediaAssetUncheckedCreateWithoutUploadedByInput = {
   createdAt?: Date | string
   featuredFor?: Prisma.RecipeUncheckedCreateNestedManyWithoutFeaturedImageInput
   instructions?: Prisma.RecipeInstructionUncheckedCreateNestedManyWithoutImageInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutThumbnailInput
 }
 
 export type MediaAssetCreateOrConnectWithoutUploadedByInput = {
@@ -642,6 +667,7 @@ export type MediaAssetCreateWithoutFeaturedForInput = {
   createdAt?: Date | string
   uploadedBy?: Prisma.UserCreateNestedOneWithoutUploadedMediaInput
   instructions?: Prisma.RecipeInstructionCreateNestedManyWithoutImageInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutThumbnailInput
 }
 
 export type MediaAssetUncheckedCreateWithoutFeaturedForInput = {
@@ -655,6 +681,7 @@ export type MediaAssetUncheckedCreateWithoutFeaturedForInput = {
   altText?: string | null
   createdAt?: Date | string
   instructions?: Prisma.RecipeInstructionUncheckedCreateNestedManyWithoutImageInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutThumbnailInput
 }
 
 export type MediaAssetCreateOrConnectWithoutFeaturedForInput = {
@@ -683,6 +710,7 @@ export type MediaAssetUpdateWithoutFeaturedForInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uploadedBy?: Prisma.UserUpdateOneWithoutUploadedMediaNestedInput
   instructions?: Prisma.RecipeInstructionUpdateManyWithoutImageNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutThumbnailNestedInput
 }
 
 export type MediaAssetUncheckedUpdateWithoutFeaturedForInput = {
@@ -696,6 +724,7 @@ export type MediaAssetUncheckedUpdateWithoutFeaturedForInput = {
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instructions?: Prisma.RecipeInstructionUncheckedUpdateManyWithoutImageNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutThumbnailNestedInput
 }
 
 export type MediaAssetCreateWithoutInstructionsInput = {
@@ -708,6 +737,7 @@ export type MediaAssetCreateWithoutInstructionsInput = {
   createdAt?: Date | string
   uploadedBy?: Prisma.UserCreateNestedOneWithoutUploadedMediaInput
   featuredFor?: Prisma.RecipeCreateNestedManyWithoutFeaturedImageInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutThumbnailInput
 }
 
 export type MediaAssetUncheckedCreateWithoutInstructionsInput = {
@@ -721,6 +751,7 @@ export type MediaAssetUncheckedCreateWithoutInstructionsInput = {
   altText?: string | null
   createdAt?: Date | string
   featuredFor?: Prisma.RecipeUncheckedCreateNestedManyWithoutFeaturedImageInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutThumbnailInput
 }
 
 export type MediaAssetCreateOrConnectWithoutInstructionsInput = {
@@ -749,6 +780,7 @@ export type MediaAssetUpdateWithoutInstructionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uploadedBy?: Prisma.UserUpdateOneWithoutUploadedMediaNestedInput
   featuredFor?: Prisma.RecipeUpdateManyWithoutFeaturedImageNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutThumbnailNestedInput
 }
 
 export type MediaAssetUncheckedUpdateWithoutInstructionsInput = {
@@ -762,6 +794,77 @@ export type MediaAssetUncheckedUpdateWithoutInstructionsInput = {
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   featuredFor?: Prisma.RecipeUncheckedUpdateManyWithoutFeaturedImageNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutThumbnailNestedInput
+}
+
+export type MediaAssetCreateWithoutCategoriesInput = {
+  storageKey: string
+  url?: string | null
+  originalName?: string | null
+  mimeType: string
+  fileSize: bigint | number
+  altText?: string | null
+  createdAt?: Date | string
+  uploadedBy?: Prisma.UserCreateNestedOneWithoutUploadedMediaInput
+  featuredFor?: Prisma.RecipeCreateNestedManyWithoutFeaturedImageInput
+  instructions?: Prisma.RecipeInstructionCreateNestedManyWithoutImageInput
+}
+
+export type MediaAssetUncheckedCreateWithoutCategoriesInput = {
+  id?: number
+  uploadedById?: number | null
+  storageKey: string
+  url?: string | null
+  originalName?: string | null
+  mimeType: string
+  fileSize: bigint | number
+  altText?: string | null
+  createdAt?: Date | string
+  featuredFor?: Prisma.RecipeUncheckedCreateNestedManyWithoutFeaturedImageInput
+  instructions?: Prisma.RecipeInstructionUncheckedCreateNestedManyWithoutImageInput
+}
+
+export type MediaAssetCreateOrConnectWithoutCategoriesInput = {
+  where: Prisma.MediaAssetWhereUniqueInput
+  create: Prisma.XOR<Prisma.MediaAssetCreateWithoutCategoriesInput, Prisma.MediaAssetUncheckedCreateWithoutCategoriesInput>
+}
+
+export type MediaAssetUpsertWithoutCategoriesInput = {
+  update: Prisma.XOR<Prisma.MediaAssetUpdateWithoutCategoriesInput, Prisma.MediaAssetUncheckedUpdateWithoutCategoriesInput>
+  create: Prisma.XOR<Prisma.MediaAssetCreateWithoutCategoriesInput, Prisma.MediaAssetUncheckedCreateWithoutCategoriesInput>
+  where?: Prisma.MediaAssetWhereInput
+}
+
+export type MediaAssetUpdateToOneWithWhereWithoutCategoriesInput = {
+  where?: Prisma.MediaAssetWhereInput
+  data: Prisma.XOR<Prisma.MediaAssetUpdateWithoutCategoriesInput, Prisma.MediaAssetUncheckedUpdateWithoutCategoriesInput>
+}
+
+export type MediaAssetUpdateWithoutCategoriesInput = {
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSize?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  uploadedBy?: Prisma.UserUpdateOneWithoutUploadedMediaNestedInput
+  featuredFor?: Prisma.RecipeUpdateManyWithoutFeaturedImageNestedInput
+  instructions?: Prisma.RecipeInstructionUpdateManyWithoutImageNestedInput
+}
+
+export type MediaAssetUncheckedUpdateWithoutCategoriesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  uploadedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSize?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  featuredFor?: Prisma.RecipeUncheckedUpdateManyWithoutFeaturedImageNestedInput
+  instructions?: Prisma.RecipeInstructionUncheckedUpdateManyWithoutImageNestedInput
 }
 
 export type MediaAssetCreateManyUploadedByInput = {
@@ -785,6 +888,7 @@ export type MediaAssetUpdateWithoutUploadedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   featuredFor?: Prisma.RecipeUpdateManyWithoutFeaturedImageNestedInput
   instructions?: Prisma.RecipeInstructionUpdateManyWithoutImageNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutThumbnailNestedInput
 }
 
 export type MediaAssetUncheckedUpdateWithoutUploadedByInput = {
@@ -798,6 +902,7 @@ export type MediaAssetUncheckedUpdateWithoutUploadedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   featuredFor?: Prisma.RecipeUncheckedUpdateManyWithoutFeaturedImageNestedInput
   instructions?: Prisma.RecipeInstructionUncheckedUpdateManyWithoutImageNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutThumbnailNestedInput
 }
 
 export type MediaAssetUncheckedUpdateManyWithoutUploadedByInput = {
@@ -819,11 +924,13 @@ export type MediaAssetUncheckedUpdateManyWithoutUploadedByInput = {
 export type MediaAssetCountOutputType = {
   featuredFor: number
   instructions: number
+  categories: number
 }
 
 export type MediaAssetCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   featuredFor?: boolean | MediaAssetCountOutputTypeCountFeaturedForArgs
   instructions?: boolean | MediaAssetCountOutputTypeCountInstructionsArgs
+  categories?: boolean | MediaAssetCountOutputTypeCountCategoriesArgs
 }
 
 /**
@@ -850,6 +957,13 @@ export type MediaAssetCountOutputTypeCountInstructionsArgs<ExtArgs extends runti
   where?: Prisma.RecipeInstructionWhereInput
 }
 
+/**
+ * MediaAssetCountOutputType without action
+ */
+export type MediaAssetCountOutputTypeCountCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CategoryWhereInput
+}
+
 
 export type MediaAssetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -864,6 +978,7 @@ export type MediaAssetSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   uploadedBy?: boolean | Prisma.MediaAsset$uploadedByArgs<ExtArgs>
   featuredFor?: boolean | Prisma.MediaAsset$featuredForArgs<ExtArgs>
   instructions?: boolean | Prisma.MediaAsset$instructionsArgs<ExtArgs>
+  categories?: boolean | Prisma.MediaAsset$categoriesArgs<ExtArgs>
   _count?: boolean | Prisma.MediaAssetCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mediaAsset"]>
 
@@ -886,6 +1001,7 @@ export type MediaAssetInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   uploadedBy?: boolean | Prisma.MediaAsset$uploadedByArgs<ExtArgs>
   featuredFor?: boolean | Prisma.MediaAsset$featuredForArgs<ExtArgs>
   instructions?: boolean | Prisma.MediaAsset$instructionsArgs<ExtArgs>
+  categories?: boolean | Prisma.MediaAsset$categoriesArgs<ExtArgs>
   _count?: boolean | Prisma.MediaAssetCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -895,6 +1011,7 @@ export type $MediaAssetPayload<ExtArgs extends runtime.Types.Extensions.Internal
     uploadedBy: Prisma.$UserPayload<ExtArgs> | null
     featuredFor: Prisma.$RecipePayload<ExtArgs>[]
     instructions: Prisma.$RecipeInstructionPayload<ExtArgs>[]
+    categories: Prisma.$CategoryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1249,6 +1366,7 @@ export interface Prisma__MediaAssetClient<T, Null = never, ExtArgs extends runti
   uploadedBy<T extends Prisma.MediaAsset$uploadedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaAsset$uploadedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   featuredFor<T extends Prisma.MediaAsset$featuredForArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaAsset$featuredForArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecipePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   instructions<T extends Prisma.MediaAsset$instructionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaAsset$instructionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecipeInstructionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  categories<T extends Prisma.MediaAsset$categoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaAsset$categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1699,6 +1817,30 @@ export type MediaAsset$instructionsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.RecipeInstructionScalarFieldEnum | Prisma.RecipeInstructionScalarFieldEnum[]
+}
+
+/**
+ * MediaAsset.categories
+ */
+export type MediaAsset$categoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Category
+   */
+  select?: Prisma.CategorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Category
+   */
+  omit?: Prisma.CategoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CategoryInclude<ExtArgs> | null
+  where?: Prisma.CategoryWhereInput
+  orderBy?: Prisma.CategoryOrderByWithRelationInput | Prisma.CategoryOrderByWithRelationInput[]
+  cursor?: Prisma.CategoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CategoryScalarFieldEnum | Prisma.CategoryScalarFieldEnum[]
 }
 
 /**

@@ -4,6 +4,7 @@ import { prisma } from "../../lib/prisma.js";
 // Shared category relations
 // --------------------------------------------------
 
+
 const categoryRelations = {
     parent: {
         select: {
@@ -21,6 +22,16 @@ const categoryRelations = {
         },
         orderBy: {
             name: "asc",
+        },
+    },
+    thumbnail: {
+        select: {
+            id: true,
+            url: true,
+            storageKey: true,
+            originalName: true,
+            mimeType: true,
+            altText: true,
         },
     },
 };

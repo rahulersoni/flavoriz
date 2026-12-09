@@ -20,6 +20,13 @@ const categoryBodySchema = z.object({
         .nullable()
         .optional(),
 
+    thumbnailId: z
+        .number()
+        .int()
+        .positive()
+        .nullable()
+        .optional(),
+
     parentId: z
         .number()
         .int()

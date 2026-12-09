@@ -2572,7 +2572,8 @@ export const CategoryScalarFieldEnum = {
   slug: 'slug',
   description: 'description',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  thumbnailId: 'thumbnailId'
 } as const
 
 export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]

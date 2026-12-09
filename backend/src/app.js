@@ -15,6 +15,7 @@ import dashboardRecipes from "./modules/recipes/routes/dashboard-recipes.routes.
 import dashboardCategories from "./modules/categories/routes/dashboard-categories.routes.js";
 
 
+import mediaRoutes from "./modules/media/media.routes.js";
 import publicRecipes from "./modules/recipes/routes/public-recipes.routes.js";
 import publicCategories from "./modules/categories/routes/dashboard-categories.routes.js";
 
@@ -82,6 +83,7 @@ app.use("/api/v1/roles", roleRouter);
 app.use("/api/v1/recipes", publicRecipes);
 app.use("/api/v1/categories", publicCategories);
 app.use("/uploads", express.static(path.resolve(process.cwd(), "uploads")));
+app.use("/api/v1/media", mediaRoutes);
 
 // Dashboard categories routes.
 app.use("/api/v1/dashboard/recipes", dashboardRecipes);

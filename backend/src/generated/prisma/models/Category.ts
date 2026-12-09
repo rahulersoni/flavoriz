@@ -29,11 +29,13 @@ export type AggregateCategory = {
 export type CategoryAvgAggregateOutputType = {
   id: number | null
   parentId: number | null
+  thumbnailId: number | null
 }
 
 export type CategorySumAggregateOutputType = {
   id: number | null
   parentId: number | null
+  thumbnailId: number | null
 }
 
 export type CategoryMinAggregateOutputType = {
@@ -44,6 +46,7 @@ export type CategoryMinAggregateOutputType = {
   description: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  thumbnailId: number | null
 }
 
 export type CategoryMaxAggregateOutputType = {
@@ -54,6 +57,7 @@ export type CategoryMaxAggregateOutputType = {
   description: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  thumbnailId: number | null
 }
 
 export type CategoryCountAggregateOutputType = {
@@ -64,6 +68,7 @@ export type CategoryCountAggregateOutputType = {
   description: number
   createdAt: number
   updatedAt: number
+  thumbnailId: number
   _all: number
 }
 
@@ -71,11 +76,13 @@ export type CategoryCountAggregateOutputType = {
 export type CategoryAvgAggregateInputType = {
   id?: true
   parentId?: true
+  thumbnailId?: true
 }
 
 export type CategorySumAggregateInputType = {
   id?: true
   parentId?: true
+  thumbnailId?: true
 }
 
 export type CategoryMinAggregateInputType = {
@@ -86,6 +93,7 @@ export type CategoryMinAggregateInputType = {
   description?: true
   createdAt?: true
   updatedAt?: true
+  thumbnailId?: true
 }
 
 export type CategoryMaxAggregateInputType = {
@@ -96,6 +104,7 @@ export type CategoryMaxAggregateInputType = {
   description?: true
   createdAt?: true
   updatedAt?: true
+  thumbnailId?: true
 }
 
 export type CategoryCountAggregateInputType = {
@@ -106,6 +115,7 @@ export type CategoryCountAggregateInputType = {
   description?: true
   createdAt?: true
   updatedAt?: true
+  thumbnailId?: true
   _all?: true
 }
 
@@ -203,6 +213,7 @@ export type CategoryGroupByOutputType = {
   description: string | null
   createdAt: Date
   updatedAt: Date
+  thumbnailId: number | null
   _count: CategoryCountAggregateOutputType | null
   _avg: CategoryAvgAggregateOutputType | null
   _sum: CategorySumAggregateOutputType | null
@@ -236,8 +247,10 @@ export type CategoryWhereInput = {
   description?: Prisma.StringNullableFilter<"Category"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Category"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Category"> | Date | string
+  thumbnailId?: Prisma.IntNullableFilter<"Category"> | number | null
   parent?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
   children?: Prisma.CategoryListRelationFilter
+  thumbnail?: Prisma.XOR<Prisma.MediaAssetNullableScalarRelationFilter, Prisma.MediaAssetWhereInput> | null
   recipes?: Prisma.RecipeCategoryListRelationFilter
 }
 
@@ -249,8 +262,10 @@ export type CategoryOrderByWithRelationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  thumbnailId?: Prisma.SortOrderInput | Prisma.SortOrder
   parent?: Prisma.CategoryOrderByWithRelationInput
   children?: Prisma.CategoryOrderByRelationAggregateInput
+  thumbnail?: Prisma.MediaAssetOrderByWithRelationInput
   recipes?: Prisma.RecipeCategoryOrderByRelationAggregateInput
   _relevance?: Prisma.CategoryOrderByRelevanceInput
 }
@@ -266,8 +281,10 @@ export type CategoryWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"Category"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Category"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Category"> | Date | string
+  thumbnailId?: Prisma.IntNullableFilter<"Category"> | number | null
   parent?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
   children?: Prisma.CategoryListRelationFilter
+  thumbnail?: Prisma.XOR<Prisma.MediaAssetNullableScalarRelationFilter, Prisma.MediaAssetWhereInput> | null
   recipes?: Prisma.RecipeCategoryListRelationFilter
 }, "id" | "slug">
 
@@ -279,6 +296,7 @@ export type CategoryOrderByWithAggregationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  thumbnailId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.CategoryCountOrderByAggregateInput
   _avg?: Prisma.CategoryAvgOrderByAggregateInput
   _max?: Prisma.CategoryMaxOrderByAggregateInput
@@ -297,6 +315,7 @@ export type CategoryScalarWhereWithAggregatesInput = {
   description?: Prisma.StringNullableWithAggregatesFilter<"Category"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Category"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Category"> | Date | string
+  thumbnailId?: Prisma.IntNullableWithAggregatesFilter<"Category"> | number | null
 }
 
 export type CategoryCreateInput = {
@@ -307,6 +326,7 @@ export type CategoryCreateInput = {
   updatedAt?: Date | string
   parent?: Prisma.CategoryCreateNestedOneWithoutChildrenInput
   children?: Prisma.CategoryCreateNestedManyWithoutParentInput
+  thumbnail?: Prisma.MediaAssetCreateNestedOneWithoutCategoriesInput
   recipes?: Prisma.RecipeCategoryCreateNestedManyWithoutCategoryInput
 }
 
@@ -318,6 +338,7 @@ export type CategoryUncheckedCreateInput = {
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  thumbnailId?: number | null
   children?: Prisma.CategoryUncheckedCreateNestedManyWithoutParentInput
   recipes?: Prisma.RecipeCategoryUncheckedCreateNestedManyWithoutCategoryInput
 }
@@ -330,6 +351,7 @@ export type CategoryUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parent?: Prisma.CategoryUpdateOneWithoutChildrenNestedInput
   children?: Prisma.CategoryUpdateManyWithoutParentNestedInput
+  thumbnail?: Prisma.MediaAssetUpdateOneWithoutCategoriesNestedInput
   recipes?: Prisma.RecipeCategoryUpdateManyWithoutCategoryNestedInput
 }
 
@@ -341,6 +363,7 @@ export type CategoryUncheckedUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  thumbnailId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   children?: Prisma.CategoryUncheckedUpdateManyWithoutParentNestedInput
   recipes?: Prisma.RecipeCategoryUncheckedUpdateManyWithoutCategoryNestedInput
 }
@@ -353,6 +376,7 @@ export type CategoryCreateManyInput = {
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  thumbnailId?: number | null
 }
 
 export type CategoryUpdateManyMutationInput = {
@@ -371,6 +395,7 @@ export type CategoryUncheckedUpdateManyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  thumbnailId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type CategoryNullableScalarRelationFilter = {
@@ -402,11 +427,13 @@ export type CategoryCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  thumbnailId?: Prisma.SortOrder
 }
 
 export type CategoryAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   parentId?: Prisma.SortOrder
+  thumbnailId?: Prisma.SortOrder
 }
 
 export type CategoryMaxOrderByAggregateInput = {
@@ -417,6 +444,7 @@ export type CategoryMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  thumbnailId?: Prisma.SortOrder
 }
 
 export type CategoryMinOrderByAggregateInput = {
@@ -427,11 +455,13 @@ export type CategoryMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  thumbnailId?: Prisma.SortOrder
 }
 
 export type CategorySumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   parentId?: Prisma.SortOrder
+  thumbnailId?: Prisma.SortOrder
 }
 
 export type CategoryScalarRelationFilter = {
@@ -511,6 +541,48 @@ export type CategoryUpdateOneRequiredWithoutRecipesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CategoryUpdateToOneWithWhereWithoutRecipesInput, Prisma.CategoryUpdateWithoutRecipesInput>, Prisma.CategoryUncheckedUpdateWithoutRecipesInput>
 }
 
+export type CategoryCreateNestedManyWithoutThumbnailInput = {
+  create?: Prisma.XOR<Prisma.CategoryCreateWithoutThumbnailInput, Prisma.CategoryUncheckedCreateWithoutThumbnailInput> | Prisma.CategoryCreateWithoutThumbnailInput[] | Prisma.CategoryUncheckedCreateWithoutThumbnailInput[]
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutThumbnailInput | Prisma.CategoryCreateOrConnectWithoutThumbnailInput[]
+  createMany?: Prisma.CategoryCreateManyThumbnailInputEnvelope
+  connect?: Prisma.CategoryWhereUniqueInput | Prisma.CategoryWhereUniqueInput[]
+}
+
+export type CategoryUncheckedCreateNestedManyWithoutThumbnailInput = {
+  create?: Prisma.XOR<Prisma.CategoryCreateWithoutThumbnailInput, Prisma.CategoryUncheckedCreateWithoutThumbnailInput> | Prisma.CategoryCreateWithoutThumbnailInput[] | Prisma.CategoryUncheckedCreateWithoutThumbnailInput[]
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutThumbnailInput | Prisma.CategoryCreateOrConnectWithoutThumbnailInput[]
+  createMany?: Prisma.CategoryCreateManyThumbnailInputEnvelope
+  connect?: Prisma.CategoryWhereUniqueInput | Prisma.CategoryWhereUniqueInput[]
+}
+
+export type CategoryUpdateManyWithoutThumbnailNestedInput = {
+  create?: Prisma.XOR<Prisma.CategoryCreateWithoutThumbnailInput, Prisma.CategoryUncheckedCreateWithoutThumbnailInput> | Prisma.CategoryCreateWithoutThumbnailInput[] | Prisma.CategoryUncheckedCreateWithoutThumbnailInput[]
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutThumbnailInput | Prisma.CategoryCreateOrConnectWithoutThumbnailInput[]
+  upsert?: Prisma.CategoryUpsertWithWhereUniqueWithoutThumbnailInput | Prisma.CategoryUpsertWithWhereUniqueWithoutThumbnailInput[]
+  createMany?: Prisma.CategoryCreateManyThumbnailInputEnvelope
+  set?: Prisma.CategoryWhereUniqueInput | Prisma.CategoryWhereUniqueInput[]
+  disconnect?: Prisma.CategoryWhereUniqueInput | Prisma.CategoryWhereUniqueInput[]
+  delete?: Prisma.CategoryWhereUniqueInput | Prisma.CategoryWhereUniqueInput[]
+  connect?: Prisma.CategoryWhereUniqueInput | Prisma.CategoryWhereUniqueInput[]
+  update?: Prisma.CategoryUpdateWithWhereUniqueWithoutThumbnailInput | Prisma.CategoryUpdateWithWhereUniqueWithoutThumbnailInput[]
+  updateMany?: Prisma.CategoryUpdateManyWithWhereWithoutThumbnailInput | Prisma.CategoryUpdateManyWithWhereWithoutThumbnailInput[]
+  deleteMany?: Prisma.CategoryScalarWhereInput | Prisma.CategoryScalarWhereInput[]
+}
+
+export type CategoryUncheckedUpdateManyWithoutThumbnailNestedInput = {
+  create?: Prisma.XOR<Prisma.CategoryCreateWithoutThumbnailInput, Prisma.CategoryUncheckedCreateWithoutThumbnailInput> | Prisma.CategoryCreateWithoutThumbnailInput[] | Prisma.CategoryUncheckedCreateWithoutThumbnailInput[]
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutThumbnailInput | Prisma.CategoryCreateOrConnectWithoutThumbnailInput[]
+  upsert?: Prisma.CategoryUpsertWithWhereUniqueWithoutThumbnailInput | Prisma.CategoryUpsertWithWhereUniqueWithoutThumbnailInput[]
+  createMany?: Prisma.CategoryCreateManyThumbnailInputEnvelope
+  set?: Prisma.CategoryWhereUniqueInput | Prisma.CategoryWhereUniqueInput[]
+  disconnect?: Prisma.CategoryWhereUniqueInput | Prisma.CategoryWhereUniqueInput[]
+  delete?: Prisma.CategoryWhereUniqueInput | Prisma.CategoryWhereUniqueInput[]
+  connect?: Prisma.CategoryWhereUniqueInput | Prisma.CategoryWhereUniqueInput[]
+  update?: Prisma.CategoryUpdateWithWhereUniqueWithoutThumbnailInput | Prisma.CategoryUpdateWithWhereUniqueWithoutThumbnailInput[]
+  updateMany?: Prisma.CategoryUpdateManyWithWhereWithoutThumbnailInput | Prisma.CategoryUpdateManyWithWhereWithoutThumbnailInput[]
+  deleteMany?: Prisma.CategoryScalarWhereInput | Prisma.CategoryScalarWhereInput[]
+}
+
 export type CategoryCreateWithoutChildrenInput = {
   name: string
   slug: string
@@ -518,6 +590,7 @@ export type CategoryCreateWithoutChildrenInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   parent?: Prisma.CategoryCreateNestedOneWithoutChildrenInput
+  thumbnail?: Prisma.MediaAssetCreateNestedOneWithoutCategoriesInput
   recipes?: Prisma.RecipeCategoryCreateNestedManyWithoutCategoryInput
 }
 
@@ -529,6 +602,7 @@ export type CategoryUncheckedCreateWithoutChildrenInput = {
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  thumbnailId?: number | null
   recipes?: Prisma.RecipeCategoryUncheckedCreateNestedManyWithoutCategoryInput
 }
 
@@ -544,6 +618,7 @@ export type CategoryCreateWithoutParentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   children?: Prisma.CategoryCreateNestedManyWithoutParentInput
+  thumbnail?: Prisma.MediaAssetCreateNestedOneWithoutCategoriesInput
   recipes?: Prisma.RecipeCategoryCreateNestedManyWithoutCategoryInput
 }
 
@@ -554,6 +629,7 @@ export type CategoryUncheckedCreateWithoutParentInput = {
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  thumbnailId?: number | null
   children?: Prisma.CategoryUncheckedCreateNestedManyWithoutParentInput
   recipes?: Prisma.RecipeCategoryUncheckedCreateNestedManyWithoutCategoryInput
 }
@@ -586,6 +662,7 @@ export type CategoryUpdateWithoutChildrenInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parent?: Prisma.CategoryUpdateOneWithoutChildrenNestedInput
+  thumbnail?: Prisma.MediaAssetUpdateOneWithoutCategoriesNestedInput
   recipes?: Prisma.RecipeCategoryUpdateManyWithoutCategoryNestedInput
 }
 
@@ -597,6 +674,7 @@ export type CategoryUncheckedUpdateWithoutChildrenInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  thumbnailId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   recipes?: Prisma.RecipeCategoryUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
@@ -627,6 +705,7 @@ export type CategoryScalarWhereInput = {
   description?: Prisma.StringNullableFilter<"Category"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Category"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Category"> | Date | string
+  thumbnailId?: Prisma.IntNullableFilter<"Category"> | number | null
 }
 
 export type CategoryCreateWithoutRecipesInput = {
@@ -637,6 +716,7 @@ export type CategoryCreateWithoutRecipesInput = {
   updatedAt?: Date | string
   parent?: Prisma.CategoryCreateNestedOneWithoutChildrenInput
   children?: Prisma.CategoryCreateNestedManyWithoutParentInput
+  thumbnail?: Prisma.MediaAssetCreateNestedOneWithoutCategoriesInput
 }
 
 export type CategoryUncheckedCreateWithoutRecipesInput = {
@@ -647,6 +727,7 @@ export type CategoryUncheckedCreateWithoutRecipesInput = {
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  thumbnailId?: number | null
   children?: Prisma.CategoryUncheckedCreateNestedManyWithoutParentInput
 }
 
@@ -674,6 +755,7 @@ export type CategoryUpdateWithoutRecipesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parent?: Prisma.CategoryUpdateOneWithoutChildrenNestedInput
   children?: Prisma.CategoryUpdateManyWithoutParentNestedInput
+  thumbnail?: Prisma.MediaAssetUpdateOneWithoutCategoriesNestedInput
 }
 
 export type CategoryUncheckedUpdateWithoutRecipesInput = {
@@ -684,7 +766,57 @@ export type CategoryUncheckedUpdateWithoutRecipesInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  thumbnailId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   children?: Prisma.CategoryUncheckedUpdateManyWithoutParentNestedInput
+}
+
+export type CategoryCreateWithoutThumbnailInput = {
+  name: string
+  slug: string
+  description?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parent?: Prisma.CategoryCreateNestedOneWithoutChildrenInput
+  children?: Prisma.CategoryCreateNestedManyWithoutParentInput
+  recipes?: Prisma.RecipeCategoryCreateNestedManyWithoutCategoryInput
+}
+
+export type CategoryUncheckedCreateWithoutThumbnailInput = {
+  id?: number
+  parentId?: number | null
+  name: string
+  slug: string
+  description?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  children?: Prisma.CategoryUncheckedCreateNestedManyWithoutParentInput
+  recipes?: Prisma.RecipeCategoryUncheckedCreateNestedManyWithoutCategoryInput
+}
+
+export type CategoryCreateOrConnectWithoutThumbnailInput = {
+  where: Prisma.CategoryWhereUniqueInput
+  create: Prisma.XOR<Prisma.CategoryCreateWithoutThumbnailInput, Prisma.CategoryUncheckedCreateWithoutThumbnailInput>
+}
+
+export type CategoryCreateManyThumbnailInputEnvelope = {
+  data: Prisma.CategoryCreateManyThumbnailInput | Prisma.CategoryCreateManyThumbnailInput[]
+  skipDuplicates?: boolean
+}
+
+export type CategoryUpsertWithWhereUniqueWithoutThumbnailInput = {
+  where: Prisma.CategoryWhereUniqueInput
+  update: Prisma.XOR<Prisma.CategoryUpdateWithoutThumbnailInput, Prisma.CategoryUncheckedUpdateWithoutThumbnailInput>
+  create: Prisma.XOR<Prisma.CategoryCreateWithoutThumbnailInput, Prisma.CategoryUncheckedCreateWithoutThumbnailInput>
+}
+
+export type CategoryUpdateWithWhereUniqueWithoutThumbnailInput = {
+  where: Prisma.CategoryWhereUniqueInput
+  data: Prisma.XOR<Prisma.CategoryUpdateWithoutThumbnailInput, Prisma.CategoryUncheckedUpdateWithoutThumbnailInput>
+}
+
+export type CategoryUpdateManyWithWhereWithoutThumbnailInput = {
+  where: Prisma.CategoryScalarWhereInput
+  data: Prisma.XOR<Prisma.CategoryUpdateManyMutationInput, Prisma.CategoryUncheckedUpdateManyWithoutThumbnailInput>
 }
 
 export type CategoryCreateManyParentInput = {
@@ -694,6 +826,7 @@ export type CategoryCreateManyParentInput = {
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  thumbnailId?: number | null
 }
 
 export type CategoryUpdateWithoutParentInput = {
@@ -703,6 +836,7 @@ export type CategoryUpdateWithoutParentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.CategoryUpdateManyWithoutParentNestedInput
+  thumbnail?: Prisma.MediaAssetUpdateOneWithoutCategoriesNestedInput
   recipes?: Prisma.RecipeCategoryUpdateManyWithoutCategoryNestedInput
 }
 
@@ -713,12 +847,57 @@ export type CategoryUncheckedUpdateWithoutParentInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  thumbnailId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   children?: Prisma.CategoryUncheckedUpdateManyWithoutParentNestedInput
   recipes?: Prisma.RecipeCategoryUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryUncheckedUpdateManyWithoutParentInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  thumbnailId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+}
+
+export type CategoryCreateManyThumbnailInput = {
+  id?: number
+  parentId?: number | null
+  name: string
+  slug: string
+  description?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CategoryUpdateWithoutThumbnailInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parent?: Prisma.CategoryUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.CategoryUpdateManyWithoutParentNestedInput
+  recipes?: Prisma.RecipeCategoryUpdateManyWithoutCategoryNestedInput
+}
+
+export type CategoryUncheckedUpdateWithoutThumbnailInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  parentId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  children?: Prisma.CategoryUncheckedUpdateManyWithoutParentNestedInput
+  recipes?: Prisma.RecipeCategoryUncheckedUpdateManyWithoutCategoryNestedInput
+}
+
+export type CategoryUncheckedUpdateManyWithoutThumbnailInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  parentId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -774,8 +953,10 @@ export type CategorySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   description?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  thumbnailId?: boolean
   parent?: boolean | Prisma.Category$parentArgs<ExtArgs>
   children?: boolean | Prisma.Category$childrenArgs<ExtArgs>
+  thumbnail?: boolean | Prisma.Category$thumbnailArgs<ExtArgs>
   recipes?: boolean | Prisma.Category$recipesArgs<ExtArgs>
   _count?: boolean | Prisma.CategoryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["category"]>
@@ -790,12 +971,14 @@ export type CategorySelectScalar = {
   description?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  thumbnailId?: boolean
 }
 
-export type CategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "parentId" | "name" | "slug" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["category"]>
+export type CategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "parentId" | "name" | "slug" | "description" | "createdAt" | "updatedAt" | "thumbnailId", ExtArgs["result"]["category"]>
 export type CategoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   parent?: boolean | Prisma.Category$parentArgs<ExtArgs>
   children?: boolean | Prisma.Category$childrenArgs<ExtArgs>
+  thumbnail?: boolean | Prisma.Category$thumbnailArgs<ExtArgs>
   recipes?: boolean | Prisma.Category$recipesArgs<ExtArgs>
   _count?: boolean | Prisma.CategoryCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -805,6 +988,7 @@ export type $CategoryPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     parent: Prisma.$CategoryPayload<ExtArgs> | null
     children: Prisma.$CategoryPayload<ExtArgs>[]
+    thumbnail: Prisma.$MediaAssetPayload<ExtArgs> | null
     recipes: Prisma.$RecipeCategoryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -815,6 +999,7 @@ export type $CategoryPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     description: string | null
     createdAt: Date
     updatedAt: Date
+    thumbnailId: number | null
   }, ExtArgs["result"]["category"]>
   composites: {}
 }
@@ -1157,6 +1342,7 @@ export interface Prisma__CategoryClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   parent<T extends Prisma.Category$parentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$parentArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   children<T extends Prisma.Category$childrenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  thumbnail<T extends Prisma.Category$thumbnailArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$thumbnailArgs<ExtArgs>>): Prisma.Prisma__MediaAssetClient<runtime.Types.Result.GetResult<Prisma.$MediaAssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   recipes<T extends Prisma.Category$recipesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$recipesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecipeCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1194,6 +1380,7 @@ export interface CategoryFieldRefs {
   readonly description: Prisma.FieldRef<"Category", 'String'>
   readonly createdAt: Prisma.FieldRef<"Category", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Category", 'DateTime'>
+  readonly thumbnailId: Prisma.FieldRef<"Category", 'Int'>
 }
     
 
@@ -1582,6 +1769,25 @@ export type Category$childrenArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.CategoryScalarFieldEnum | Prisma.CategoryScalarFieldEnum[]
+}
+
+/**
+ * Category.thumbnail
+ */
+export type Category$thumbnailArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MediaAsset
+   */
+  select?: Prisma.MediaAssetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MediaAsset
+   */
+  omit?: Prisma.MediaAssetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MediaAssetInclude<ExtArgs> | null
+  where?: Prisma.MediaAssetWhereInput
 }
 
 /**

@@ -307,11 +307,11 @@ model Category {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  parent   Category?        @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
-  children Category[]       @relation("CategoryHierarchy")
+  parent      Category?        @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children    Category[]       @relation("CategoryHierarchy")
   thumbnailId Int?
-  thumbnail   MediaAsset? @relation("CategoryThumbnail", fields: [thumbnailId], references: [id], onDelete: SetNull)
-  recipes  RecipeCategory[]
+  thumbnail   MediaAsset?      @relation("CategoryThumbnail", fields: [thumbnailId], references: [id], onDelete: SetNull)
+  recipes     RecipeCategory[]
 
   @@index([parentId])
   @@index([thumbnailId])

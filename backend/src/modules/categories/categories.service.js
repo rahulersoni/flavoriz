@@ -1,4 +1,5 @@
 import { prisma } from "../../lib/prisma.js";
+import { getMediaAssetById } from "../media/media.repository.js";
 
 import {
     findPublicCategories,
@@ -19,6 +20,18 @@ const DEFAULT_CATEGORY_SLUG = "uncategorised";
 // --------------------------------------------------
 // Helpers
 // --------------------------------------------------
+
+async function validateThumbnail(thumbnailId) {
+    if (thumbnailId === null || thumbnailId === undefined) {
+        return;
+    }
+
+    const media = await getMediaAssetById(thumbnailId);
+
+    if (!media) {
+        throw createError("Thumbnail image not found.", 404);
+    }
+}
 
 function createError(message, statusCode = 400) {
     const error = new Error(message);
@@ -197,24 +210,20 @@ export async function getDashboardCategoryBySlugService(slug) {
 // --------------------------------------------------
 
 export async function createCategoryService(data) {
-    const {
-        name,
-        slug,
-        description,
-        parentId,
-    } = data;
+
+    const { name, slug, description, parentId, thumbnailId } = data;
 
     await validateParentCategory(parentId);
+    await validateThumbnail(thumbnailId);
 
-    const finalSlug = slug
-        ? await generateUniqueSlug(slug)
-        : await generateUniqueSlug(name);
+    const finalSlug = slug ? await generateUniqueSlug(slug) : await generateUniqueSlug(name);
 
     return createCategory({
         name,
         slug: finalSlug,
         description: description ?? null,
         parentId: parentId ?? null,
+        thumbnailId: thumbnailId ?? null,
     });
 }
 
@@ -251,11 +260,12 @@ export async function updateCategoryService(id, data) {
     }
 
     if (data.slug !== undefined) {
-        updateData.slug = await generateUniqueSlug(
-            data.slug,
-            prisma,
-            id
-        );
+        updateData.slug = await generateUniqueSlug(data.slug, prisma, id);
+    }
+
+    if (data.thumbnailId !== undefined) {
+        await validateThumbnail(data.thumbnailId);
+        updateData.thumbnailId = data.thumbnailId;
     }
 
     if (Object.keys(updateData).length === 0) {
